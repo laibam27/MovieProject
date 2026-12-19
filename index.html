@@ -94,8 +94,25 @@
             Already seen this
           </button>
         </div>
+
+        <div id="seen-notice" class="seen-notice" hidden>
+          <span id="seen-count-text"></span>
+          <button id="reset-seen-btn" type="button" class="link-btn">Reset skipped movies</button>
+        </div>
+
+        <div id="runners-up-wrap" class="runners-up" hidden>
+          <h3>More similar picks</h3>
+          <div id="runners-up-list" class="runners-up-grid"></div>
+        </div>
       </section>
     </main>
+
+    <footer class="footer">
+      <p>NextReel · built with vanilla HTML, CSS &amp; JS</p>
+    </footer>
   </div>
+
+  <script src="movies.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
