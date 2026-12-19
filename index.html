@@ -17,6 +17,30 @@
     </header>
 
     <main class="main">
+      <section class="panel" aria-labelledby="input-heading">
+        <div class="panel-head">
+          <h1 id="input-heading">Movies you like</h1>
+          <span class="catalog-badge" id="catalog-count"></span>
+        </div>
+
+        <form id="movie-form" class="search-form" autocomplete="off">
+          <div class="autocomplete-wrap">
+            <label for="movie-input" class="sr-only">Search for a movie you like</label>
+            <input
+              id="movie-input"
+              type="text"
+              placeholder="Type a movie title (e.g. Inception, Parasite, Spirited Away)..."
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="suggestions-list"
+            />
+            <ul id="suggestions-list" class="suggestions" role="listbox" hidden></ul>
+          </div>
+          <button type="submit" class="btn btn-secondary">Add</button>
+        </form>
+
+        <p id="input-feedback" class="feedback" role="status" aria-live="polite"></p>
+      </section>
     </main>
   </div>
 </body>
