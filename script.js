@@ -50,3 +50,19 @@ function normalize(text) {
 function getMovieById(id) {
   return MOVIES.find((movie) => movie.id === id);
 }
+
+function formatTheme(theme) {
+  return theme.replace(/-/g, " ");
+}
+
+function formatRuntime(minutes) {
+  const hrs = Math.floor(minutes / 60);
+  const mins = minutes % 60;
+  return hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
+}
+
+function formatList(items) {
+  if (items.length <= 1) return items[0] || "";
+  if (items.length === 2) return `${items[0]} and ${items[1]}`;
+  return `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
+}
