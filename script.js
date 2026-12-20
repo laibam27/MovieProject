@@ -146,3 +146,35 @@ function searchMovies(query) {
     .slice(0, 7)
     .map((entry) => entry.movie);
 }
+
+function renderSuggestions(movies) {
+  state.currentSuggestions = movies;
+  state.activeSuggestionIndex = -1;
+  suggestionsList.innerHTML = "";
+
+  if (movies.length === 0) {
+    suggestionsList.hidden = true;
+    movieInput.setAttribute("aria-expanded", "false");
+    return;
+  }
+
+  movies.forEach((movie, index) => {
+    const li = document.createElement("li");
+    li.className = "suggestion-item";
+    li.role = "option";
+    li.id = `suggestion-${index}`;
+    li.innerHTML = `
+      <span class="suggestion-title">${movie.title}</span>
+      <span class="suggestion-meta">${movie.year} · ${movie.genres[0]}</span>
+    `;
+    li.addEventListener("mousedown", (event) => {
+      // mousedown fires before blur so clicking actually picks the movie
+      event.preventDefault();
+      addMovie(movie.id);
+    });
+    suggestionsList.appendChild(li);
+  });
+
+  suggestionsList.hidden = false;
+  movieInput.setAttribute("aria-expanded", "true");
+}
