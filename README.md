@@ -1,4 +1,4 @@
-# MovieProject (NextReel)
+# Movie Finder
 
 A small web app where you add movies you like and get a similar movie recommendation to watch next.
 
