@@ -40,3 +40,42 @@ body {
   font-size: 14.5px;
   color: #6a6054;
 }
+
+/* main container & paper cards */
+.page {
+  max-width: 720px;
+  margin: 28px auto 48px;
+  padding: 0 20px;
+}
+
+.card {
+  background-color: #fffdf8;
+  border: 1px solid #d6cbb9;
+  border-radius: 3px;
+  padding: 24px 26px;
+  margin-bottom: 24px;
+  box-shadow: 4px 4px 0 #e6dccb;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.card-top h1 {
+  margin: 0;
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  font-size: 21px;
+  font-weight: normal;
+  color: #241f1a;
+}
+
+.count-note {
+  font-size: 12.5px;
+  color: #7c7265;
+  font-style: italic;
+}
