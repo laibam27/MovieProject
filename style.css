@@ -170,3 +170,42 @@ body {
 .feedback.is-success {
   color: #2f6849;
 }
+
+/* liked movie stubs */
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px 5px 11px;
+  background-color: #f2eadc;
+  border: 1px solid #cfc3af;
+  border-radius: 2px;
+  font-size: 13.5px;
+  color: #241f1a;
+}
+
+.chip-year {
+  font-size: 12px;
+  color: #776d5f;
+}
+
+.chip-remove {
+  border: none;
+  background: none;
+  padding: 0 2px;
+  font-size: 15px;
+  line-height: 1;
+  color: #776d5f;
+  cursor: pointer;
+}
+
+.chip-remove:hover {
+  color: #a63a2b;
+}
