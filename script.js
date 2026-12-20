@@ -195,3 +195,35 @@ function hideSuggestions() {
   state.currentSuggestions = [];
   state.activeSuggestionIndex = -1;
 }
+
+function addMovie(id) {
+  const movie = getMovieById(id);
+  if (!movie) return;
+
+  if (state.likedIds.includes(id)) {
+    setFeedback(`"${movie.title}" is already in your list.`);
+    return;
+  }
+
+  state.likedIds.push(id);
+  state.seenIds = state.seenIds.filter((seenId) => seenId !== id);
+  movieInput.value = "";
+  hideSuggestions();
+  setFeedback(`Added "${movie.title}".`, "success");
+  saveState();
+  renderLikedMovies();
+}
+
+function removeMovie(id) {
+  state.likedIds = state.likedIds.filter((likedId) => likedId !== id);
+  setFeedback("");
+  saveState();
+  renderLikedMovies();
+
+  if (state.likedIds.length === 0) {
+    resultSection.hidden = true;
+    state.rankedResults = [];
+  } else if (!resultSection.hidden) {
+    generateRecommendations();
+  }
+}
