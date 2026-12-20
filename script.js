@@ -66,3 +66,21 @@ function formatList(items) {
   if (items.length === 2) return `${items[0]} and ${items[1]}`;
   return `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
 }
+
+function intersection(listA, listB) {
+  const setB = new Set(listB.map((item) => item.toLowerCase()));
+  return listA.filter((item) => setB.has(item.toLowerCase()));
+}
+
+// blend jaccard with coverage so 1-genre movies don't unfairly beat multi-genre matches
+function overlapRatio(listA, listB) {
+  const shared = intersection(listA, listB).length;
+  if (shared === 0) return 0;
+  const union = new Set([
+    ...listA.map((item) => item.toLowerCase()),
+    ...listB.map((item) => item.toLowerCase())
+  ]).size;
+  const jaccard = shared / union;
+  const coverage = shared / Math.min(listA.length, listB.length);
+  return jaccard * 0.6 + coverage * 0.4;
+}
