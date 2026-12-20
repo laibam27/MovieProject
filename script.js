@@ -1,0 +1,37 @@
+const STORAGE_KEY = "movie_finder_v1";
+
+const state = {
+  likedIds: [],
+  seenIds: [],
+  rankedResults: [],
+  currentIndex: 0,
+  activeSuggestionIndex: -1,
+  currentSuggestions: []
+};
+
+const catalogCountEl = document.getElementById("catalog-count");
+const movieForm = document.getElementById("movie-form");
+const movieInput = document.getElementById("movie-input");
+const suggestionsList = document.getElementById("suggestions-list");
+const inputFeedback = document.getElementById("input-feedback");
+const likedList = document.getElementById("liked-list");
+const presetsEl = document.getElementById("presets");
+const recommendBtn = document.getElementById("recommend-btn");
+const clearBtn = document.getElementById("clear-btn");
+
+const resultSection = document.getElementById("result-section");
+const matchBadge = document.getElementById("match-badge");
+const recTitle = document.getElementById("rec-title");
+const recMeta = document.getElementById("rec-meta");
+const recRating = document.getElementById("rec-rating");
+const recGenres = document.getElementById("rec-genres");
+const recSynopsis = document.getElementById("rec-synopsis");
+const recReason = document.getElementById("rec-reason");
+const recCredits = document.getElementById("rec-credits");
+const nextPickBtn = document.getElementById("next-pick-btn");
+const seenBtn = document.getElementById("seen-btn");
+const seenNotice = document.getElementById("seen-notice");
+const seenCountText = document.getElementById("seen-count-text");
+const resetSeenBtn = document.getElementById("reset-seen-btn");
+const runnersUpWrap = document.getElementById("runners-up-wrap");
+const runnersUpList = document.getElementById("runners-up-list");
