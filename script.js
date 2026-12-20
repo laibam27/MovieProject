@@ -119,3 +119,30 @@ function setFeedback(message, type = "") {
   inputFeedback.textContent = message;
   inputFeedback.className = "feedback" + (type ? ` is-${type}` : "");
 }
+
+function searchMovies(query) {
+  const cleaned = normalize(query);
+  if (!cleaned) return [];
+
+  const tokens = cleaned.split(" ");
+
+  return MOVIES
+    .filter((movie) => !state.likedIds.includes(movie.id))
+    .map((movie) => {
+      const titleNorm = normalize(movie.title);
+      const directorNorm = normalize(movie.director);
+      let rank = 0;
+
+      if (titleNorm === cleaned) rank = 100;
+      else if (titleNorm.startsWith(cleaned)) rank = 80;
+      else if (titleNorm.includes(cleaned)) rank = 60;
+      else if (tokens.every((token) => titleNorm.includes(token))) rank = 45;
+      else if (directorNorm.includes(cleaned)) rank = 25;
+
+      return { movie, rank };
+    })
+    .filter((entry) => entry.rank > 0)
+    .sort((a, b) => b.rank - a.rank || b.movie.rating - a.movie.rating)
+    .slice(0, 7)
+    .map((entry) => entry.movie);
+}
