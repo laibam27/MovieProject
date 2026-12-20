@@ -10,3 +10,33 @@ body {
   color: #241f1a;
   background-color: #f4eee3;
 }
+
+/* top masthead */
+.masthead {
+  border-bottom: 1px solid #d7cdbc;
+  background-color: #faf6ef;
+  padding: 28px 20px 22px;
+}
+
+.masthead-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.site-title {
+  display: inline-block;
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  font-size: 32px;
+  font-weight: normal;
+  letter-spacing: -0.015em;
+  color: #241f1a;
+  text-decoration: none;
+  border-bottom: 2px solid #a63a2b;
+  padding-bottom: 2px;
+}
+
+.site-tagline {
+  margin: 10px 0 0;
+  font-size: 14.5px;
+  color: #6a6054;
+}
