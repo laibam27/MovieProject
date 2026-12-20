@@ -84,3 +84,33 @@ function overlapRatio(listA, listB) {
   const coverage = shared / Math.min(listA.length, listB.length);
   return jaccard * 0.6 + coverage * 0.4;
 }
+
+function saveState() {
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        likedIds: state.likedIds,
+        seenIds: state.seenIds
+      })
+    );
+  } catch {
+    // skip if storage is blocked
+  }
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed.likedIds)) {
+      state.likedIds = parsed.likedIds.filter((id) => Boolean(getMovieById(id)));
+    }
+    if (Array.isArray(parsed.seenIds)) {
+      state.seenIds = parsed.seenIds.filter((id) => Boolean(getMovieById(id)));
+    }
+  } catch {
+    // ignore bad saved data and start empty
+  }
+}
