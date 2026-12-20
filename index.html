@@ -14,51 +14,46 @@
     </div>
   </header>
 
-    <main class="main">
-      <section class="panel" aria-labelledby="input-heading">
-        <div class="panel-head">
-          <h1 id="input-heading">Movies you like</h1>
-          <span class="catalog-badge" id="catalog-count"></span>
+  <main class="page">
+    <section class="card">
+      <div class="card-top">
+        <h1>What have you been into lately?</h1>
+        <span id="catalog-count" class="count-note"></span>
+      </div>
+
+      <form id="movie-form" class="search-form" autocomplete="off">
+        <div class="search-field">
+          <input
+            id="movie-input"
+            type="text"
+            placeholder="Start typing a title (like Inception, Parasite, Spirited Away)..."
+            aria-label="Search for a movie"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-controls="suggestions-list"
+          >
+          <ul id="suggestions-list" class="suggestions" role="listbox" hidden></ul>
         </div>
+        <button type="submit" class="btn btn-outline">Add</button>
+      </form>
 
-        <form id="movie-form" class="search-form" autocomplete="off">
-          <div class="autocomplete-wrap">
-            <label for="movie-input" class="sr-only">Search for a movie you like</label>
-            <input
-              id="movie-input"
-              type="text"
-              placeholder="Type a movie title (e.g. Inception, Parasite, Spirited Away)..."
-              aria-autocomplete="list"
-              aria-expanded="false"
-              aria-controls="suggestions-list"
-            />
-            <ul id="suggestions-list" class="suggestions" role="listbox" hidden></ul>
-          </div>
-          <button type="submit" class="btn btn-secondary">Add</button>
-        </form>
+      <p id="input-feedback" class="feedback" role="status" aria-live="polite"></p>
 
-        <p id="input-feedback" class="feedback" role="status" aria-live="polite"></p>
+      <div id="liked-list" class="chip-list"></div>
 
-        <div id="liked-section" class="liked-section">
-          <div id="liked-list" class="chip-list" aria-label="Selected favorite movies"></div>
-          <div id="presets" class="presets">
-            <span class="presets-label">Try an example:</span>
-            <button type="button" class="preset-btn" data-preset="inception,interstellar">Mind-bending Sci-Fi</button>
-            <button type="button" class="preset-btn" data-preset="knives-out,oceans-eleven">Clever &amp; Fun</button>
-            <button type="button" class="preset-btn" data-preset="spirited-away,about-time">Cozy &amp; Heartwarming</button>
-            <button type="button" class="preset-btn" data-preset="prisoners,se7en">Dark Thrillers</button>
-          </div>
-        </div>
+      <div id="presets" class="examples">
+        <span class="examples-label">No ideas? Try:</span>
+        <button type="button" class="example-link" data-preset="inception,interstellar">Sci-Fi</button>
+        <button type="button" class="example-link" data-preset="knives-out,oceans-eleven">Heist &amp; Mystery</button>
+        <button type="button" class="example-link" data-preset="spirited-away,about-time">Cozy</button>
+        <button type="button" class="example-link" data-preset="prisoners,se7en">Dark Thrillers</button>
+      </div>
 
-        <div class="actions">
-          <button id="recommend-btn" type="button" class="btn btn-primary" disabled>
-            Generate similar movie
-          </button>
-          <button id="clear-btn" type="button" class="btn btn-ghost" hidden>
-            Clear list
-          </button>
-        </div>
-      </section>
+      <div class="actions">
+        <button id="recommend-btn" type="button" class="btn btn-primary" disabled>Find a movie for me</button>
+        <button id="clear-btn" type="button" class="text-btn" hidden>Clear list</button>
+      </div>
+    </section>
 
       <section id="result-section" class="panel result-panel" hidden aria-live="polite">
         <div class="result-top">
