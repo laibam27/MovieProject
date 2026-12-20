@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Movie Finder</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -55,55 +55,46 @@
       </div>
     </section>
 
-      <section id="result-section" class="panel result-panel" hidden aria-live="polite">
-        <div class="result-top">
-          <span class="result-kicker">Your next watch</span>
-          <span id="match-badge" class="match-badge"></span>
+    <section id="result-section" class="card ticket" hidden aria-live="polite">
+      <div class="ticket-head">
+        <div>
+          <h2 id="rec-title"></h2>
+          <p id="rec-meta" class="meta-line"></p>
         </div>
-
-        <div class="movie-hero">
-          <div>
-            <h2 id="rec-title" class="rec-title"></h2>
-            <p id="rec-meta" class="rec-meta"></p>
-          </div>
-          <div id="rec-rating" class="rating-pill" title="Rating out of 10"></div>
+        <div class="ticket-stats">
+          <span id="match-badge" class="match-score"></span>
+          <span id="rec-rating" class="rating-score"></span>
         </div>
+      </div>
 
-        <div id="rec-genres" class="tag-row"></div>
-        <p id="rec-synopsis" class="rec-synopsis"></p>
+      <div id="rec-genres" class="tag-list"></div>
+      <p id="rec-synopsis" class="synopsis"></p>
 
-        <div class="why-box">
-          <span class="why-label">Why you'll like it</span>
-          <p id="rec-reason" class="why-text"></p>
-        </div>
+      <div class="ticket-divider" aria-hidden="true"></div>
 
-        <p id="rec-credits" class="rec-credits"></p>
+      <p class="reason"><strong>Why this one:</strong> <span id="rec-reason"></span></p>
+      <p id="rec-credits" class="credits"></p>
 
-        <div class="result-actions">
-          <button id="next-pick-btn" type="button" class="btn btn-primary">
-            Show another match
-          </button>
-          <button id="seen-btn" type="button" class="btn btn-secondary">
-            Already seen this
-          </button>
-        </div>
+      <div class="actions">
+        <button id="next-pick-btn" type="button" class="btn btn-primary">Try another</button>
+        <button id="seen-btn" type="button" class="btn btn-outline">Already seen it</button>
+      </div>
 
-        <div id="seen-notice" class="seen-notice" hidden>
-          <span id="seen-count-text"></span>
-          <button id="reset-seen-btn" type="button" class="link-btn">Reset skipped movies</button>
-        </div>
+      <div id="seen-notice" class="seen-row" hidden>
+        <span id="seen-count-text"></span>
+        <button id="reset-seen-btn" type="button" class="text-btn">Reset skipped</button>
+      </div>
 
-        <div id="runners-up-wrap" class="runners-up" hidden>
-          <h3>More similar picks</h3>
-          <div id="runners-up-list" class="runners-up-grid"></div>
-        </div>
-      </section>
-    </main>
+      <div id="runners-up-wrap" class="more-section" hidden>
+        <h3>A few other close ones</h3>
+        <div id="runners-up-list" class="picks-grid"></div>
+      </div>
+    </section>
+  </main>
 
-    <footer class="footer">
-      <p>NextReel · built with vanilla HTML, CSS &amp; JS</p>
-    </footer>
-  </div>
+  <footer class="footer">
+    <p>Movie Finder &middot; made with HTML, CSS &amp; vanilla JS</p>
+  </footer>
 
   <script src="movies.js"></script>
   <script src="script.js"></script>
