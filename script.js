@@ -114,3 +114,8 @@ function loadState() {
     // ignore bad saved data and start empty
   }
 }
+
+function setFeedback(message, type = "") {
+  inputFeedback.textContent = message;
+  inputFeedback.className = "feedback" + (type ? ` is-${type}` : "");
+}
