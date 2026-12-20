@@ -178,3 +178,20 @@ function renderSuggestions(movies) {
   suggestionsList.hidden = false;
   movieInput.setAttribute("aria-expanded", "true");
 }
+
+function updateActiveSuggestion() {
+  const items = suggestionsList.querySelectorAll(".suggestion-item");
+  items.forEach((item, index) => {
+    item.classList.toggle("is-active", index === state.activeSuggestionIndex);
+  });
+  if (state.activeSuggestionIndex >= 0 && items[state.activeSuggestionIndex]) {
+    items[state.activeSuggestionIndex].scrollIntoView({ block: "nearest" });
+  }
+}
+
+function hideSuggestions() {
+  suggestionsList.hidden = true;
+  movieInput.setAttribute("aria-expanded", "false");
+  state.currentSuggestions = [];
+  state.activeSuggestionIndex = -1;
+}
