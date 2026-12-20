@@ -35,3 +35,18 @@ const seenCountText = document.getElementById("seen-count-text");
 const resetSeenBtn = document.getElementById("reset-seen-btn");
 const runnersUpWrap = document.getElementById("runners-up-wrap");
 const runnersUpList = document.getElementById("runners-up-list");
+
+// strip accents/punctuation so searches like "se7en" or "spider man" match
+function normalize(text) {
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\s]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function getMovieById(id) {
+  return MOVIES.find((movie) => movie.id === id);
+}
