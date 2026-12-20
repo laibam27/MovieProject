@@ -209,3 +209,99 @@ body {
 .chip-remove:hover {
   color: #a63a2b;
 }
+
+/* quick example links */
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.examples-label {
+  font-size: 13px;
+  color: #7a7063;
+}
+
+.example-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 13px;
+  color: #a63a2b;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.example-link:hover {
+  color: #7d281c;
+}
+
+/* buttons */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.btn {
+  padding: 9px 18px;
+  font-family: inherit;
+  font-size: 14px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: #a63a2b;
+  border-color: #8f3023;
+  color: #fffdf8;
+  font-weight: 600;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #8f3023;
+}
+
+.btn-outline {
+  background-color: #faf6ef;
+  border-color: #bfb39f;
+  color: #2c2620;
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: #efe7da;
+  border-color: #9e917d;
+}
+
+.text-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 13px;
+  color: #6a6054;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.text-btn:hover {
+  color: #a63a2b;
+}
