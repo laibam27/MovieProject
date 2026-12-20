@@ -227,3 +227,37 @@ function removeMovie(id) {
     generateRecommendations();
   }
 }
+
+function renderLikedMovies() {
+  likedList.innerHTML = "";
+
+  state.likedIds.forEach((id) => {
+    const movie = getMovieById(id);
+    if (!movie) return;
+
+    const chip = document.createElement("span");
+    chip.className = "chip";
+
+    const label = document.createElement("span");
+    label.textContent = movie.title;
+
+    const year = document.createElement("span");
+    year.className = "chip-year";
+    year.textContent = `(${movie.year})`;
+
+    const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.className = "chip-remove";
+    removeBtn.setAttribute("aria-label", `Remove ${movie.title}`);
+    removeBtn.textContent = "×";
+    removeBtn.addEventListener("click", () => removeMovie(movie.id));
+
+    chip.append(label, year, removeBtn);
+    likedList.appendChild(chip);
+  });
+
+  const hasMovies = state.likedIds.length > 0;
+  recommendBtn.disabled = !hasMovies;
+  clearBtn.hidden = !hasMovies;
+  presetsEl.hidden = state.likedIds.length >= 3;
+}
