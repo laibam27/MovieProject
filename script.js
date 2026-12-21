@@ -325,3 +325,63 @@ function computeMatchPercent(finalScore, topScore) {
   const blended = Math.min(1, relative * 0.55 + Math.min(1, finalScore * 1.45) * 0.45);
   return Math.round(58 + blended * 39);
 }
+
+function buildReason(result) {
+  const sortedPairs = [...result.pairResults].sort((a, b) => b.score - a.score);
+  const genreCounts = new Map();
+  const themeCounts = new Map();
+  const directorMatches = [];
+  const castMatches = new Set();
+
+  sortedPairs.forEach((pair) => {
+    pair.sharedGenres.forEach((g) => genreCounts.set(g, (genreCounts.get(g) || 0) + 1));
+    pair.sharedThemes.forEach((t) => themeCounts.set(t, (themeCounts.get(t) || 0) + 1));
+    if (pair.sameDirector) directorMatches.push(pair.liked.title);
+    pair.sharedCast.forEach((actor) => castMatches.add(actor));
+  });
+
+  const topGenres = [...genreCounts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 2)
+    .map(([genre]) => genre);
+
+  const topThemes = [...themeCounts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([theme]) => formatTheme(theme));
+
+  const closestTitles = sortedPairs
+    .filter((pair) => pair.score >= 0.16)
+    .slice(0, 2)
+    .map((pair) => pair.liked.title);
+
+  const parts = [];
+
+  if (topGenres.length && topThemes.length) {
+    parts.push(
+      `shares ${formatList(topGenres)} and ${formatList(topThemes)} vibes`
+    );
+  } else if (topThemes.length) {
+    parts.push(`similar ${formatList(topThemes)} vibe`);
+  } else if (topGenres.length) {
+    parts.push(`same genre (${formatList(topGenres)})`);
+  } else {
+    parts.push("worth checking out based on your picks");
+  }
+
+  if (closestTitles.length > 0) {
+    parts[0] += ` with ${formatList(closestTitles)}.`;
+  } else {
+    parts[0] += ".";
+  }
+
+  if (directorMatches.length > 0) {
+    parts.push(`Same director (${result.movie.director}) as ${formatList(directorMatches)}.`);
+  }
+
+  if (castMatches.size > 0) {
+    parts.push(`Also features ${formatList([...castMatches].slice(0, 2))}.`);
+  }
+
+  return parts.join(" ");
+}
