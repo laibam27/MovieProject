@@ -414,3 +414,65 @@ function generateRecommendations() {
   seenBtn.disabled = false;
   renderCurrentResult(true);
 }
+
+function renderCurrentResult(shouldScroll = false) {
+  const ranked = state.rankedResults;
+  if (ranked.length === 0) return;
+
+  const current = ranked[state.currentIndex];
+  const topScore = ranked[0].finalScore;
+  const movie = current.movie;
+  const matchPercent = computeMatchPercent(current.finalScore, topScore);
+
+  resultSection.hidden = false;
+  matchBadge.textContent = `${matchPercent}% match`;
+  recTitle.textContent = movie.title;
+  recMeta.textContent = `${movie.year} · ${formatRuntime(movie.runtime)}`;
+  recRating.textContent = `Rating: ${movie.rating.toFixed(1)}/10`;
+  recSynopsis.textContent = movie.synopsis;
+  recReason.textContent = buildReason(current);
+  recCredits.textContent = `Directed by ${movie.director} · Starring ${movie.cast.join(", ")}`;
+
+  recGenres.innerHTML = "";
+  [...movie.genres, ...movie.themes.slice(0, 3)].forEach((label) => {
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = formatTheme(label);
+    recGenres.appendChild(tag);
+  });
+
+  const runnersUp = ranked
+    .map((entry, index) => ({ entry, index }))
+    .filter(({ index }) => index !== state.currentIndex)
+    .slice(0, 4);
+
+  if (runnersUp.length > 0) {
+    runnersUpWrap.hidden = false;
+    runnersUpList.innerHTML = "";
+    runnersUp.forEach(({ entry, index }) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "runner-card";
+      const pct = computeMatchPercent(entry.finalScore, topScore);
+      card.innerHTML = `
+        <span class="runner-title">${entry.movie.title}</span>
+        <span class="runner-meta">${entry.movie.year} · ${entry.movie.genres[0]}</span>
+        <span class="runner-match">${pct}% match</span>
+      `;
+      card.addEventListener("click", () => {
+        state.currentIndex = index;
+        renderCurrentResult(false);
+        resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      runnersUpList.appendChild(card);
+    });
+  } else {
+    runnersUpWrap.hidden = true;
+  }
+
+  updateSeenNotice();
+
+  if (shouldScroll) {
+    resultSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+}
