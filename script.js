@@ -261,3 +261,29 @@ function renderLikedMovies() {
   clearBtn.hidden = !hasMovies;
   presetsEl.hidden = state.likedIds.length >= 3;
 }
+
+function scorePair(candidate, liked) {
+  const sharedGenres = intersection(candidate.genres, liked.genres);
+  const sharedThemes = intersection(candidate.themes, liked.themes);
+  const sharedCast = intersection(candidate.cast, liked.cast);
+  const sameDirector = candidate.director.toLowerCase() === liked.director.toLowerCase();
+
+  const genreScore = overlapRatio(candidate.genres, liked.genres) * 0.36;
+  const themeScore = overlapRatio(candidate.themes, liked.themes) * 0.44;
+  const directorScore = sameDirector ? 0.16 : 0;
+  const castScore = Math.min(sharedCast.length * 0.06, 0.12);
+
+  const yearGap = Math.abs(candidate.year - liked.year);
+  const eraScore = yearGap <= 5 ? 0.04 : yearGap <= 12 ? 0.02 : 0;
+
+  const raw = Math.min(1, genreScore + themeScore + directorScore + castScore + eraScore);
+
+  return {
+    liked,
+    score: raw,
+    sharedGenres,
+    sharedThemes,
+    sharedCast,
+    sameDirector
+  };
+}
