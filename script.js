@@ -287,3 +287,34 @@ function scorePair(candidate, liked) {
     sameDirector
   };
 }
+
+function getRankedRecommendations() {
+  const likedMovies = state.likedIds.map(getMovieById).filter(Boolean);
+  if (likedMovies.length === 0) return [];
+
+  const excludedIds = new Set([...state.likedIds, ...state.seenIds]);
+
+  return MOVIES
+    .filter((candidate) => !excludedIds.has(candidate.id))
+    .map((candidate) => {
+      const pairResults = likedMovies.map((liked) => scorePair(candidate, liked));
+      const averageScore =
+        pairResults.reduce((sum, pair) => sum + pair.score, 0) / pairResults.length;
+
+      // bump movies that line up with more than one pick in the list
+      const strongMatches = pairResults.filter((pair) => pair.score >= 0.25).length;
+      const consensusBonus =
+        likedMovies.length > 1 ? (strongMatches / likedMovies.length) * 0.08 : 0;
+
+      // tiny rating nudge for ties
+      const qualityBonus = Math.max(0, (candidate.rating - 6.5) * 0.015);
+      const finalScore = averageScore + consensusBonus + qualityBonus;
+
+      return {
+        movie: candidate,
+        finalScore,
+        pairResults
+      };
+    })
+    .sort((a, b) => b.finalScore - a.finalScore || b.movie.rating - a.movie.rating);
+}
