@@ -385,3 +385,32 @@ function buildReason(result) {
 
   return parts.join(" ");
 }
+
+function generateRecommendations() {
+  if (state.likedIds.length === 0) return;
+
+  const ranked = getRankedRecommendations();
+  state.rankedResults = ranked;
+  state.currentIndex = 0;
+
+  if (ranked.length === 0) {
+    resultSection.hidden = false;
+    recTitle.textContent = "You've seen everything in our starter catalog!";
+    recMeta.textContent = "Reset skipped movies to see matches again.";
+    recRating.textContent = "—";
+    recGenres.innerHTML = "";
+    recSynopsis.textContent = "";
+    recReason.textContent = "More movies coming once we hook up a live movie database.";
+    recCredits.textContent = "";
+    matchBadge.textContent = "Catalog complete";
+    nextPickBtn.disabled = true;
+    seenBtn.disabled = true;
+    runnersUpWrap.hidden = true;
+    updateSeenNotice();
+    return;
+  }
+
+  nextPickBtn.disabled = false;
+  seenBtn.disabled = false;
+  renderCurrentResult(true);
+}
