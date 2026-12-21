@@ -318,3 +318,10 @@ function getRankedRecommendations() {
     })
     .sort((a, b) => b.finalScore - a.finalScore || b.movie.rating - a.movie.rating);
 }
+
+function computeMatchPercent(finalScore, topScore) {
+  if (topScore <= 0) return 60;
+  const relative = finalScore / topScore;
+  const blended = Math.min(1, relative * 0.55 + Math.min(1, finalScore * 1.45) * 0.45);
+  return Math.round(58 + blended * 39);
+}
