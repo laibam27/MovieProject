@@ -476,3 +476,13 @@ function renderCurrentResult(shouldScroll = false) {
     resultSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 }
+
+function updateSeenNotice() {
+  if (state.seenIds.length === 0) {
+    seenNotice.hidden = true;
+    return;
+  }
+  seenNotice.hidden = false;
+  const count = state.seenIds.length;
+  seenCountText.textContent = `Hiding ${count} movie${count === 1 ? "" : "s"} you've already seen.`;
+}
