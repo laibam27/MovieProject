@@ -1396,5 +1396,42 @@ const MOVIES = [
     runtime: 145,
     rating: 8.7,
     synopsis: "Henry Hill rises through the ranks of a New York mob crew and watches the lifestyle slowly unravel."
+  },
+  // more thrillers
+  {
+    id: "sicario",
+    title: "Sicario",
+    year: 2015,
+    genres: ["Thriller", "Crime", "Action", "Drama"],
+    themes: ["gritty", "dark", "slow-burn", "high-stakes", "visually-stunning"],
+    director: "Denis Villeneuve",
+    cast: ["Emily Blunt", "Benicio del Toro", "Josh Brolin"],
+    runtime: 121,
+    rating: 7.7,
+    synopsis: "An idealistic FBI agent joins a shadowy border task force where the rules keep shifting."
+  },
+  {
+    id: "wind-river",
+    title: "Wind River",
+    year: 2017,
+    genres: ["Thriller", "Mystery", "Crime", "Drama"],
+    themes: ["slow-burn", "gritty", "dark", "emotional", "survival"],
+    director: "Taylor Sheridan",
+    cast: ["Jeremy Renner", "Elizabeth Olsen", "Gil Birmingham"],
+    runtime: 107,
+    rating: 7.7,
+    synopsis: "A wildlife tracker helps a rookie FBI agent solve a murder in a snowy Wyoming reservation."
+  },
+  {
+    id: "oldboy",
+    title: "Oldboy",
+    year: 2003,
+    genres: ["Thriller", "Mystery", "Action", "Drama"],
+    themes: ["revenge", "plot-twist", "dark", "psychological", "stylish", "gritty"],
+    director: "Park Chan-wook",
+    cast: ["Choi Min-sik", "Yoo Ji-tae", "Kang Hye-jung"],
+    runtime: 120,
+    rating: 8.3,
+    synopsis: "Released after fifteen years of mysterious captivity, a man has five days to uncover why he was taken."
   }
 ];
