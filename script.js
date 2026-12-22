@@ -570,3 +570,32 @@ clearBtn.addEventListener("click", () => {
   renderLikedMovies();
   movieInput.focus();
 });
+
+nextPickBtn.addEventListener("click", () => {
+  if (state.rankedResults.length <= 1) return;
+  state.currentIndex = (state.currentIndex + 1) % Math.min(state.rankedResults.length, 15);
+  renderCurrentResult(false);
+});
+
+seenBtn.addEventListener("click", () => {
+  const current = state.rankedResults[state.currentIndex];
+  if (!current) return;
+  if (!state.seenIds.includes(current.movie.id)) {
+    state.seenIds.push(current.movie.id);
+  }
+  saveState();
+  generateRecommendations();
+});
+
+resetSeenBtn.addEventListener("click", () => {
+  state.seenIds = [];
+  saveState();
+  generateRecommendations();
+});
+
+catalogCountEl.textContent = `${MOVIES.length} movies`;
+loadState();
+renderLikedMovies();
+if (state.likedIds.length > 0) {
+  generateRecommendations();
+}
