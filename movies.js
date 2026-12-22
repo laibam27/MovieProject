@@ -1433,5 +1433,42 @@ const MOVIES = [
     runtime: 120,
     rating: 8.3,
     synopsis: "Released after fifteen years of mysterious captivity, a man has five days to uncover why he was taken."
+  },
+  // more drama
+  {
+    id: "the-green-mile",
+    title: "The Green Mile",
+    year: 1999,
+    genres: ["Drama", "Fantasy", "Crime"],
+    themes: ["emotional", "friendship", "magical", "slow-burn", "hope", "bittersweet"],
+    director: "Frank Darabont",
+    cast: ["Tom Hanks", "Michael Clarke Duncan", "David Morse"],
+    runtime: 189,
+    rating: 8.6,
+    synopsis: "Death row guards in the 1930s discover one quiet inmate carries an inexplicable gift."
+  },
+  {
+    id: "silver-linings-playbook",
+    title: "Silver Linings Playbook",
+    year: 2012,
+    genres: ["Drama", "Comedy", "Romance"],
+    themes: ["emotional", "relationship", "family", "indie", "hope", "witty"],
+    director: "David O. Russell",
+    cast: ["Bradley Cooper", "Jennifer Lawrence", "Robert De Niro"],
+    runtime: 122,
+    rating: 7.7,
+    synopsis: "After a rough stretch, a man moving back with his parents teams up with an outspoken neighbor for a dance contest."
+  },
+  {
+    id: "manchester-by-the-sea",
+    title: "Manchester by the Sea",
+    year: 2016,
+    genres: ["Drama"],
+    themes: ["emotional", "bittersweet", "slow-burn", "family", "indie"],
+    director: "Kenneth Lonergan",
+    cast: ["Casey Affleck", "Michelle Williams", "Lucas Hedges"],
+    runtime: 137,
+    rating: 7.8,
+    synopsis: "A guarded handyman returns to his coastal hometown after his brother's death to care for his teenage nephew."
   }
 ];
