@@ -544,3 +544,29 @@ movieForm.addEventListener("submit", (event) => {
     "error"
   );
 });
+
+presetsEl.addEventListener("click", (event) => {
+  const btn = event.target.closest(".example-link");
+  if (!btn) return;
+  const ids = btn.dataset.preset.split(",").filter((id) => Boolean(getMovieById(id)));
+  state.likedIds = [...new Set([...ids])];
+  saveState();
+  renderLikedMovies();
+  setFeedback("Loaded example movies.", "success");
+  generateRecommendations();
+});
+
+recommendBtn.addEventListener("click", () => {
+  generateRecommendations();
+});
+
+clearBtn.addEventListener("click", () => {
+  state.likedIds = [];
+  state.rankedResults = [];
+  state.currentIndex = 0;
+  resultSection.hidden = true;
+  setFeedback("");
+  saveState();
+  renderLikedMovies();
+  movieInput.focus();
+});
