@@ -520,3 +520,27 @@ movieInput.addEventListener("keydown", (event) => {
 movieInput.addEventListener("blur", () => {
   hideSuggestions();
 });
+
+movieForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const query = movieInput.value.trim();
+  if (!query) return;
+
+  const cleaned = normalize(query);
+  const exact = MOVIES.find((movie) => normalize(movie.title) === cleaned);
+  if (exact) {
+    addMovie(exact.id);
+    return;
+  }
+
+  const matches = searchMovies(query);
+  if (matches.length > 0) {
+    addMovie(matches[0].id);
+    return;
+  }
+
+  setFeedback(
+    `"${query}" isn't in the list yet. Try one from the dropdown.`,
+    "error"
+  );
+});
