@@ -486,3 +486,37 @@ function updateSeenNotice() {
   const count = state.seenIds.length;
   seenCountText.textContent = `Hiding ${count} movie${count === 1 ? "" : "s"} you've already seen.`;
 }
+
+movieInput.addEventListener("input", () => {
+  const matches = searchMovies(movieInput.value);
+  renderSuggestions(matches);
+  if (inputFeedback.classList.contains("is-error")) {
+    setFeedback("");
+  }
+});
+
+movieInput.addEventListener("keydown", (event) => {
+  if (suggestionsList.hidden || state.currentSuggestions.length === 0) return;
+
+  if (event.key === "ArrowDown") {
+    event.preventDefault();
+    state.activeSuggestionIndex =
+      (state.activeSuggestionIndex + 1) % state.currentSuggestions.length;
+    updateActiveSuggestion();
+  } else if (event.key === "ArrowUp") {
+    event.preventDefault();
+    state.activeSuggestionIndex =
+      (state.activeSuggestionIndex - 1 + state.currentSuggestions.length) %
+      state.currentSuggestions.length;
+    updateActiveSuggestion();
+  } else if (event.key === "Enter" && state.activeSuggestionIndex >= 0) {
+    event.preventDefault();
+    addMovie(state.currentSuggestions[state.activeSuggestionIndex].id);
+  } else if (event.key === "Escape") {
+    hideSuggestions();
+  }
+});
+
+movieInput.addEventListener("blur", () => {
+  hideSuggestions();
+});
