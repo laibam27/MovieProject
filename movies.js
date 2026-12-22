@@ -1322,5 +1322,42 @@ const MOVIES = [
     runtime: 100,
     rating: 7.7,
     synopsis: "An adventurous girl discovers a secret door to an idealized parallel home hiding a sinister catch."
+  },
+  // more sci-fi
+  {
+    id: "district-9",
+    title: "District 9",
+    year: 2009,
+    genres: ["Sci-Fi", "Action", "Thriller"],
+    themes: ["dystopian", "gritty", "satire", "survival", "high-stakes"],
+    director: "Neill Blomkamp",
+    cast: ["Sharlto Copley", "Jason Cope", "David James"],
+    runtime: 112,
+    rating: 7.9,
+    synopsis: "An agency bureaucrat exposed to alien fluid turns into the very outsiders he is tasked with relocating."
+  },
+  {
+    id: "gattaca",
+    title: "Gattaca",
+    year: 1997,
+    genres: ["Sci-Fi", "Drama", "Thriller"],
+    themes: ["dystopian", "underdog", "slow-burn", "philosophical", "stylish"],
+    director: "Andrew Niccol",
+    cast: ["Ethan Hawke", "Uma Thurman", "Jude Law"],
+    runtime: 106,
+    rating: 7.7,
+    synopsis: "In a society shaped by genetics, a man born naturally assumes another identity to reach space."
+  },
+  {
+    id: "donnie-darko",
+    title: "Donnie Darko",
+    year: 2001,
+    genres: ["Sci-Fi", "Drama", "Mystery", "Thriller"],
+    themes: ["mind-bending", "time-travel", "dark", "coming-of-age", "psychological", "indie"],
+    director: "Richard Kelly",
+    cast: ["Jake Gyllenhaal", "Jena Malone", "Maggie Gyllenhaal"],
+    runtime: 113,
+    rating: 8.0,
+    synopsis: "After narrowly escaping a bizarre accident, a troubled teen follows eerie visions predicting the end of the world."
   }
 ];
