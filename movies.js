@@ -1359,5 +1359,42 @@ const MOVIES = [
     runtime: 113,
     rating: 8.0,
     synopsis: "After narrowly escaping a bizarre accident, a troubled teen follows eerie visions predicting the end of the world."
+  },
+  // more crime & heist
+  {
+    id: "heat",
+    title: "Heat",
+    year: 1995,
+    genres: ["Crime", "Action", "Drama", "Thriller"],
+    themes: ["heist", "gritty", "rivalry", "slow-burn", "high-stakes", "classic"],
+    director: "Michael Mann",
+    cast: ["Al Pacino", "Robert De Niro", "Val Kilmer"],
+    runtime: 170,
+    rating: 8.3,
+    synopsis: "A dedicated LA detective locks into a tense cat-and-mouse chase with a meticulous bank robber."
+  },
+  {
+    id: "the-town",
+    title: "The Town",
+    year: 2010,
+    genres: ["Crime", "Thriller", "Drama"],
+    themes: ["heist", "gritty", "high-stakes", "relationship", "redemption"],
+    director: "Ben Affleck",
+    cast: ["Ben Affleck", "Rebecca Hall", "Jeremy Renner"],
+    runtime: 125,
+    rating: 7.5,
+    synopsis: "A Boston bank robber tries to plan one last job while falling for a former hostage."
+  },
+  {
+    id: "goodfellas",
+    title: "Goodfellas",
+    year: 1990,
+    genres: ["Crime", "Drama"],
+    themes: ["true-story", "gritty", "classic", "dark", "ensemble", "stylish"],
+    director: "Martin Scorsese",
+    cast: ["Ray Liotta", "Robert De Niro", "Joe Pesci"],
+    runtime: 145,
+    rating: 8.7,
+    synopsis: "Henry Hill rises through the ranks of a New York mob crew and watches the lifestyle slowly unravel."
   }
 ];
