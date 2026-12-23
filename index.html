@@ -49,6 +49,18 @@
         <button type="button" class="example-link" data-preset="prisoners,se7en">Dark Thrillers</button>
       </div>
 
+      <div class="filter-bar">
+        <button id="filter-toggle-btn" type="button" class="text-btn" aria-expanded="false" aria-controls="filters-panel">Filters</button>
+        <div id="filters-panel" class="filters-panel" hidden>
+          <label class="filter-field">
+            <span>Genre</span>
+            <select id="genre-filter">
+              <option value="">All genres</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
       <div class="actions">
         <button id="recommend-btn" type="button" class="btn btn-primary" disabled>Find a movie for me</button>
         <button id="clear-btn" type="button" class="text-btn" hidden>Clear list</button>
