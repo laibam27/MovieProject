@@ -1470,5 +1470,42 @@ const MOVIES = [
     runtime: 137,
     rating: 7.8,
     synopsis: "A guarded handyman returns to his coastal hometown after his brother's death to care for his teenage nephew."
+  },
+  // more rom-coms
+  {
+    id: "crazy-stupid-love",
+    title: "Crazy, Stupid, Love.",
+    year: 2011,
+    genres: ["Comedy", "Romance", "Drama"],
+    themes: ["feel-good", "ensemble", "witty", "relationship", "plot-twist", "family"],
+    director: "Glenn Ficarra & John Requa",
+    cast: ["Steve Carell", "Ryan Gosling", "Emma Stone"],
+    runtime: 118,
+    rating: 7.4,
+    synopsis: "A recently separated dad gets dating lessons from a smooth bachelor, setting off tangled family surprises."
+  },
+  {
+    id: "set-it-up",
+    title: "Set It Up",
+    year: 2018,
+    genres: ["Comedy", "Romance"],
+    themes: ["feel-good", "cozy", "witty", "relationship", "friendship"],
+    director: "Claire Scanlon",
+    cast: ["Zoey Deutch", "Glen Powell", "Lucy Liu"],
+    runtime: 105,
+    rating: 6.5,
+    synopsis: "Two overworked assistants try to get their demanding bosses to fall in love so they can finally get some free time."
+  },
+  {
+    id: "500-days-of-summer",
+    title: "(500) Days of Summer",
+    year: 2009,
+    genres: ["Romance", "Comedy", "Drama"],
+    themes: ["bittersweet", "indie", "relationship", "nonlinear", "music", "quirky"],
+    director: "Marc Webb",
+    cast: ["Joseph Gordon-Levitt", "Zooey Deschanel"],
+    runtime: 95,
+    rating: 7.7,
+    synopsis: "A hopeless romantic replays the ups and downs of a relationship that did not end the way he imagined."
   }
 ];
