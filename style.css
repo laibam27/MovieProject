@@ -240,6 +240,55 @@ body {
   color: #7d281c;
 }
 
+/* optional filters */
+.filter-bar {
+  margin-top: 14px;
+}
+
+.filters-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 12px 14px;
+  background-color: #fbf8f2;
+  border: 1px solid #dfd5c4;
+  border-radius: 2px;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 135px;
+  flex: 1;
+}
+
+.filter-field span {
+  font-size: 12px;
+  color: #776d5f;
+}
+
+.filter-field select {
+  padding: 7px 9px;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: #241f1a;
+  background-color: #fffdf8;
+  border: 1px solid #c9beac;
+  border-radius: 2px;
+}
+
+.filter-field select:focus {
+  outline: none;
+  border-color: #a63a2b;
+}
+
+.filter-reset {
+  padding-bottom: 8px;
+}
+
 /* buttons */
 .actions {
   display: flex;
