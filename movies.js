@@ -1544,5 +1544,54 @@ const MOVIES = [
     runtime: 109,
     rating: 7.2,
     synopsis: "A broke guitarist poses as a substitute teacher and secretly turns his prep-school class into a rock band."
+  },
+  // more animation & cozy picks
+  {
+    id: "princess-mononoke",
+    title: "Princess Mononoke",
+    year: 1997,
+    genres: ["Animation", "Fantasy", "Adventure", "Action"],
+    themes: ["epic", "magical", "visually-stunning", "emotional", "classic"],
+    director: "Hayao Miyazaki",
+    cast: ["Yoji Matsuda", "Yuriko Ishida", "Yuko Tanaka"],
+    runtime: 133,
+    rating: 8.3,
+    synopsis: "A cursed young warrior gets caught between forest gods and an iron town fighting for survival."
+  },
+  {
+    id: "soul",
+    title: "Soul",
+    year: 2020,
+    genres: ["Animation", "Comedy", "Drama", "Fantasy"],
+    themes: ["music", "philosophical", "emotional", "hope", "cozy", "bittersweet"],
+    director: "Pete Docter",
+    cast: ["Jamie Foxx", "Tina Fey", "Graham Norton"],
+    runtime: 100,
+    rating: 8.0,
+    synopsis: "A middle-school jazz teacher takes a detour through the afterlife and discovers what makes life worth living."
+  },
+  {
+    id: "paddington-2",
+    title: "Paddington 2",
+    year: 2017,
+    genres: ["Comedy", "Adventure"],
+    themes: ["cozy", "feel-good", "family", "heist", "quirky", "hope"],
+    director: "Paul King",
+    cast: ["Ben Whishaw", "Hugh Grant", "Sally Hawkins"],
+    runtime: 103,
+    rating: 7.8,
+    synopsis: "When a pop-up book meant for his aunt is stolen, Paddington sets out to clear his name."
+  },
+  {
+    id: "klaus",
+    title: "Klaus",
+    year: 2019,
+    genres: ["Animation", "Comedy", "Adventure"],
+    themes: ["cozy", "feel-good", "friendship", "emotional", "visually-stunning", "hope"],
+    director: "Sergio Pablos",
+    cast: ["Jason Schwartzman", "J.K. Simmons", "Rashida Jones"],
+    runtime: 96,
+    rating: 8.2,
+    synopsis: "A selfish postman posted to a frozen town teams up with a quiet toymaker and sparks a holiday tradition."
   }
 ];
