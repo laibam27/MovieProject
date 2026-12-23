@@ -58,6 +58,27 @@
               <option value="">All genres</option>
             </select>
           </label>
+          <label class="filter-field">
+            <span>Length</span>
+            <select id="runtime-filter">
+              <option value="">Any length</option>
+              <option value="100">Under 100 min</option>
+              <option value="120">Under 2 hrs</option>
+              <option value="150">Under 2.5 hrs</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            <span>Era</span>
+            <select id="era-filter">
+              <option value="">Any era</option>
+              <option value="classic">Before 1990</option>
+              <option value="1990s">1990s</option>
+              <option value="2000s">2000s</option>
+              <option value="2010s">2010s</option>
+              <option value="2020s">2020s</option>
+            </select>
+          </label>
+          <button id="reset-filters-btn" type="button" class="text-btn filter-reset" hidden>Reset filters</button>
         </div>
       </div>
 
