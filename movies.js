@@ -1593,5 +1593,42 @@ const MOVIES = [
     runtime: 96,
     rating: 8.2,
     synopsis: "A selfish postman posted to a frozen town teams up with a quiet toymaker and sparks a holiday tradition."
+  },
+  // older classics
+  {
+    id: "casablanca",
+    title: "Casablanca",
+    year: 1942,
+    genres: ["Drama", "Romance"],
+    themes: ["classic", "bittersweet", "period-piece", "emotional", "relationship"],
+    director: "Michael Curtiz",
+    cast: ["Humphrey Bogart", "Ingrid Bergman", "Paul Henreid"],
+    runtime: 102,
+    rating: 8.5,
+    synopsis: "A cynical cafe owner in wartime Morocco faces an old flame and a tough moral choice."
+  },
+  {
+    id: "12-angry-men",
+    title: "12 Angry Men",
+    year: 1957,
+    genres: ["Drama", "Crime"],
+    themes: ["classic", "contained", "slow-burn", "clever", "philosophical", "high-stakes"],
+    director: "Sidney Lumet",
+    cast: ["Henry Fonda", "Lee J. Cobb", "Martin Balsam"],
+    runtime: 96,
+    rating: 9.0,
+    synopsis: "One skeptical juror pushes eleven others to take a closer look at a seemingly open-and-shut murder case."
+  },
+  {
+    id: "the-good-the-bad-and-the-ugly",
+    title: "The Good, the Bad and the Ugly",
+    year: 1966,
+    genres: ["Action", "Adventure"],
+    themes: ["classic", "epic", "rivalry", "heist", "visually-stunning", "period-piece"],
+    director: "Sergio Leone",
+    cast: ["Clint Eastwood", "Eli Wallach", "Lee Van Cleef"],
+    runtime: 178,
+    rating: 8.8,
+    synopsis: "Three gunslingers form an uneasy triangle chasing buried gold across the Civil War frontier."
   }
 ];
