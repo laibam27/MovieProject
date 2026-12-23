@@ -1507,5 +1507,42 @@ const MOVIES = [
     runtime: 95,
     rating: 7.7,
     synopsis: "A hopeless romantic replays the ups and downs of a relationship that did not end the way he imagined."
+  },
+  // more comedy
+  {
+    id: "hot-fuzz",
+    title: "Hot Fuzz",
+    year: 2007,
+    genres: ["Comedy", "Action", "Mystery"],
+    themes: ["whodunit", "buddy", "satire", "witty", "fast-paced", "clever"],
+    director: "Edgar Wright",
+    cast: ["Simon Pegg", "Nick Frost", "Jim Broadbent"],
+    runtime: 121,
+    rating: 7.8,
+    synopsis: "An overachieving London cop gets transferred to a sleepy village that hides a wildly sinister secret."
+  },
+  {
+    id: "21-jump-street",
+    title: "21 Jump Street",
+    year: 2012,
+    genres: ["Comedy", "Action", "Crime"],
+    themes: ["buddy", "undercover", "witty", "absurd", "fast-paced", "feel-good"],
+    director: "Phil Lord & Christopher Miller",
+    cast: ["Jonah Hill", "Channing Tatum", "Brie Larson"],
+    runtime: 109,
+    rating: 7.2,
+    synopsis: "Two mismatched rookie cops go undercover as high school students to track down a new synthetic drug."
+  },
+  {
+    id: "school-of-rock",
+    title: "School of Rock",
+    year: 2003,
+    genres: ["Comedy"],
+    themes: ["music", "feel-good", "underdog", "found-family", "nostalgic", "cozy"],
+    director: "Richard Linklater",
+    cast: ["Jack Black", "Joan Cusack", "Mike White"],
+    runtime: 109,
+    rating: 7.2,
+    synopsis: "A broke guitarist poses as a substitute teacher and secretly turns his prep-school class into a rock band."
   }
 ];
