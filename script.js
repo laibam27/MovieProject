@@ -6,7 +6,12 @@ const state = {
   rankedResults: [],
   currentIndex: 0,
   activeSuggestionIndex: -1,
-  currentSuggestions: []
+  currentSuggestions: [],
+  filters: {
+    genre: "",
+    maxRuntime: "",
+    era: ""
+  }
 };
 
 const catalogCountEl = document.getElementById("catalog-count");
@@ -18,6 +23,12 @@ const likedList = document.getElementById("liked-list");
 const presetsEl = document.getElementById("presets");
 const recommendBtn = document.getElementById("recommend-btn");
 const clearBtn = document.getElementById("clear-btn");
+const filterToggleBtn = document.getElementById("filter-toggle-btn");
+const filtersPanel = document.getElementById("filters-panel");
+const genreFilter = document.getElementById("genre-filter");
+const runtimeFilter = document.getElementById("runtime-filter");
+const eraFilter = document.getElementById("era-filter");
+const resetFiltersBtn = document.getElementById("reset-filters-btn");
 
 const resultSection = document.getElementById("result-section");
 const matchBadge = document.getElementById("match-badge");
@@ -593,6 +604,24 @@ resetSeenBtn.addEventListener("click", () => {
   generateRecommendations();
 });
 
+function fillGenreOptions() {
+  const genres = new Set();
+  MOVIES.forEach((movie) => movie.genres.forEach((g) => genres.add(g)));
+  [...genres].sort().forEach((genre) => {
+    const opt = document.createElement("option");
+    opt.value = genre;
+    opt.textContent = genre;
+    genreFilter.appendChild(opt);
+  });
+}
+
+filterToggleBtn.addEventListener("click", () => {
+  const isHidden = filtersPanel.hidden;
+  filtersPanel.hidden = !isHidden;
+  filterToggleBtn.setAttribute("aria-expanded", String(isHidden));
+});
+
+fillGenreOptions();
 catalogCountEl.textContent = `${MOVIES.length} movies`;
 loadState();
 renderLikedMovies();
