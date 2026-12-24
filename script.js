@@ -303,6 +303,9 @@ function matchesFilters(movie) {
   if (state.filters.genre && !movie.genres.includes(state.filters.genre)) {
     return false;
   }
+  if (state.filters.maxRuntime && movie.runtime > Number(state.filters.maxRuntime)) {
+    return false;
+  }
   return true;
 }
 
@@ -630,6 +633,11 @@ filterToggleBtn.addEventListener("click", () => {
 
 genreFilter.addEventListener("change", () => {
   state.filters.genre = genreFilter.value;
+  if (!resultSection.hidden) generateRecommendations();
+});
+
+runtimeFilter.addEventListener("change", () => {
+  state.filters.maxRuntime = runtimeFilter.value;
   if (!resultSection.hidden) generateRecommendations();
 });
 
