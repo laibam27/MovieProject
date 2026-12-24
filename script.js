@@ -299,6 +299,13 @@ function scorePair(candidate, liked) {
   };
 }
 
+function matchesFilters(movie) {
+  if (state.filters.genre && !movie.genres.includes(state.filters.genre)) {
+    return false;
+  }
+  return true;
+}
+
 function getRankedRecommendations() {
   const likedMovies = state.likedIds.map(getMovieById).filter(Boolean);
   if (likedMovies.length === 0) return [];
@@ -306,7 +313,7 @@ function getRankedRecommendations() {
   const excludedIds = new Set([...state.likedIds, ...state.seenIds]);
 
   return MOVIES
-    .filter((candidate) => !excludedIds.has(candidate.id))
+    .filter((candidate) => !excludedIds.has(candidate.id) && matchesFilters(candidate))
     .map((candidate) => {
       const pairResults = likedMovies.map((liked) => scorePair(candidate, liked));
       const averageScore =
@@ -619,6 +626,11 @@ filterToggleBtn.addEventListener("click", () => {
   const isHidden = filtersPanel.hidden;
   filtersPanel.hidden = !isHidden;
   filterToggleBtn.setAttribute("aria-expanded", String(isHidden));
+});
+
+genreFilter.addEventListener("change", () => {
+  state.filters.genre = genreFilter.value;
+  if (!resultSection.hidden) generateRecommendations();
 });
 
 fillGenreOptions();
