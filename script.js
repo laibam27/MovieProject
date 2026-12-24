@@ -306,6 +306,12 @@ function matchesFilters(movie) {
   if (state.filters.maxRuntime && movie.runtime > Number(state.filters.maxRuntime)) {
     return false;
   }
+  const era = state.filters.era;
+  if (era === "classic" && movie.year >= 1990) return false;
+  if (era === "1990s" && (movie.year < 1990 || movie.year > 1999)) return false;
+  if (era === "2000s" && (movie.year < 2000 || movie.year > 2009)) return false;
+  if (era === "2010s" && (movie.year < 2010 || movie.year > 2019)) return false;
+  if (era === "2020s" && movie.year < 2020) return false;
   return true;
 }
 
@@ -638,6 +644,11 @@ genreFilter.addEventListener("change", () => {
 
 runtimeFilter.addEventListener("change", () => {
   state.filters.maxRuntime = runtimeFilter.value;
+  if (!resultSection.hidden) generateRecommendations();
+});
+
+eraFilter.addEventListener("change", () => {
+  state.filters.era = eraFilter.value;
   if (!resultSection.hidden) generateRecommendations();
 });
 
