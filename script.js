@@ -3,6 +3,7 @@ const STORAGE_KEY = "movie_finder_v1";
 const state = {
   likedIds: [],
   seenIds: [],
+  watchlistIds: [],
   rankedResults: [],
   currentIndex: 0,
   activeSuggestionIndex: -1,
@@ -29,6 +30,11 @@ const genreFilter = document.getElementById("genre-filter");
 const runtimeFilter = document.getElementById("runtime-filter");
 const eraFilter = document.getElementById("era-filter");
 const resetFiltersBtn = document.getElementById("reset-filters-btn");
+const saveBtn = document.getElementById("save-btn");
+const watchlistSection = document.getElementById("watchlist-section");
+const watchlistCount = document.getElementById("watchlist-count");
+const watchlistList = document.getElementById("watchlist-list");
+const clearWatchlistBtn = document.getElementById("clear-watchlist-btn");
 
 const resultSection = document.getElementById("result-section");
 const matchBadge = document.getElementById("match-badge");
@@ -102,7 +108,8 @@ function saveState() {
       STORAGE_KEY,
       JSON.stringify({
         likedIds: state.likedIds,
-        seenIds: state.seenIds
+        seenIds: state.seenIds,
+        watchlistIds: state.watchlistIds
       })
     );
   } catch {
@@ -120,6 +127,9 @@ function loadState() {
     }
     if (Array.isArray(parsed.seenIds)) {
       state.seenIds = parsed.seenIds.filter((id) => Boolean(getMovieById(id)));
+    }
+    if (Array.isArray(parsed.watchlistIds)) {
+      state.watchlistIds = parsed.watchlistIds.filter((id) => Boolean(getMovieById(id)));
     }
   } catch {
     // ignore bad saved data and start empty
