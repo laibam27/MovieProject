@@ -421,15 +421,22 @@ function generateRecommendations() {
   state.currentIndex = 0;
 
   if (ranked.length === 0) {
+    const filtered = hasActiveFilters();
     resultSection.hidden = false;
-    recTitle.textContent = "You've seen everything in our starter catalog!";
-    recMeta.textContent = "Reset skipped movies to see matches again.";
+    recTitle.textContent = filtered
+      ? "No matches fit those filters"
+      : "You've seen everything in the list";
+    recMeta.textContent = filtered
+      ? "Try loosening or resetting your filters."
+      : "Reset skipped movies to see matches again.";
     recRating.textContent = "—";
     recGenres.innerHTML = "";
     recSynopsis.textContent = "";
-    recReason.textContent = "More movies coming once we hook up a live movie database.";
+    recReason.textContent = filtered
+      ? "Clearing a filter usually brings back a few good picks."
+      : "More movies coming later.";
     recCredits.textContent = "";
-    matchBadge.textContent = "Catalog complete";
+    matchBadge.textContent = filtered ? "No match" : "All seen";
     nextPickBtn.disabled = true;
     seenBtn.disabled = true;
     runnersUpWrap.hidden = true;
