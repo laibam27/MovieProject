@@ -637,19 +637,33 @@ filterToggleBtn.addEventListener("click", () => {
   filterToggleBtn.setAttribute("aria-expanded", String(isHidden));
 });
 
-genreFilter.addEventListener("change", () => {
+function hasActiveFilters() {
+  return Boolean(state.filters.genre || state.filters.maxRuntime || state.filters.era);
+}
+
+function updateFilterUi() {
+  const active = hasActiveFilters();
+  resetFiltersBtn.hidden = !active;
+  filterToggleBtn.textContent = active ? "Filters (on)" : "Filters";
+}
+
+function onFilterChange() {
   state.filters.genre = genreFilter.value;
-  if (!resultSection.hidden) generateRecommendations();
-});
-
-runtimeFilter.addEventListener("change", () => {
   state.filters.maxRuntime = runtimeFilter.value;
-  if (!resultSection.hidden) generateRecommendations();
-});
-
-eraFilter.addEventListener("change", () => {
   state.filters.era = eraFilter.value;
+  updateFilterUi();
   if (!resultSection.hidden) generateRecommendations();
+}
+
+genreFilter.addEventListener("change", onFilterChange);
+runtimeFilter.addEventListener("change", onFilterChange);
+eraFilter.addEventListener("change", onFilterChange);
+
+resetFiltersBtn.addEventListener("click", () => {
+  genreFilter.value = "";
+  runtimeFilter.value = "";
+  eraFilter.value = "";
+  onFilterChange();
 });
 
 fillGenreOptions();
