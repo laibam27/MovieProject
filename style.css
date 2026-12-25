@@ -565,6 +565,12 @@ body {
   background-color: #fbf8f2;
   border: 1px solid #ded5c5;
   border-radius: 2px;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.watchlist-row:hover {
+  border-color: #bfb19a;
+  background-color: #fffdf8;
 }
 
 .watchlist-info {
