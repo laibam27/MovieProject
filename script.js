@@ -879,6 +879,15 @@ applyTheme(loadTheme());
 
 fillGenreOptions();
 catalogCountEl.textContent = `${MOVIES.length} movies`;
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
+  const tag = document.activeElement ? document.activeElement.tagName : "";
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+  event.preventDefault();
+  movieInput.focus();
+  movieInput.select();
+});
+
 loadState();
 renderLikedMovies();
 showWatchlist();
