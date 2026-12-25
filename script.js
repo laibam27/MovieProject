@@ -717,6 +717,14 @@ seenBtn.addEventListener("click", () => {
   generateRecommendations();
 });
 
+clearWatchlistBtn.addEventListener("click", () => {
+  state.watchlistIds = [];
+  const current = state.rankedResults[state.currentIndex];
+  if (current) updateSaveButton(current.movie.id);
+  saveState();
+  showWatchlist();
+});
+
 resetSeenBtn.addEventListener("click", () => {
   state.seenIds = [];
   saveState();
@@ -773,6 +781,7 @@ fillGenreOptions();
 catalogCountEl.textContent = `${MOVIES.length} movies`;
 loadState();
 renderLikedMovies();
+showWatchlist();
 if (state.likedIds.length > 0) {
   generateRecommendations();
 }
