@@ -480,7 +480,22 @@ function renderCurrentResult(shouldScroll = false) {
   recCredits.textContent = `Directed by ${movie.director} · Starring ${movie.cast.join(", ")}`;
 
   recGenres.innerHTML = "";
-  [...movie.genres, ...movie.themes.slice(0, 3)].forEach((label) => {
+  movie.genres.forEach((genre) => {
+    const tag = document.createElement("button");
+    tag.type = "button";
+    tag.className = "tag tag-btn";
+    tag.title = `Filter picks by ${genre}`;
+    tag.textContent = genre;
+    tag.addEventListener("click", () => {
+      genreFilter.value = genre;
+      filtersPanel.hidden = false;
+      filterToggleBtn.setAttribute("aria-expanded", "true");
+      onFilterChange();
+    });
+    recGenres.appendChild(tag);
+  });
+
+  movie.themes.slice(0, 3).forEach((label) => {
     const tag = document.createElement("span");
     tag.className = "tag";
     tag.textContent = formatTheme(label);

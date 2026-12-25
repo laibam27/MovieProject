@@ -412,10 +412,20 @@ body {
 .tag {
   padding: 2px 8px;
   font-size: 12px;
+  font-family: inherit;
   color: #5b5247;
   background-color: #f1eadf;
   border: 1px solid #ddd3c2;
   border-radius: 2px;
+}
+
+.tag-btn {
+  cursor: pointer;
+}
+
+.tag-btn:hover {
+  border-color: #a63a2b;
+  color: #a63a2b;
 }
 
 .synopsis {
