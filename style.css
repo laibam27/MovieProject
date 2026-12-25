@@ -65,6 +65,17 @@ body {
   margin: 0 auto;
 }
 
+.masthead-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.theme-btn {
+  white-space: nowrap;
+}
+
 .site-title {
   display: inline-block;
   font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
