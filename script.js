@@ -45,6 +45,8 @@ const recRating = document.getElementById("rec-rating");
 const recGenres = document.getElementById("rec-genres");
 const recSynopsis = document.getElementById("rec-synopsis");
 const recReason = document.getElementById("rec-reason");
+const detailsToggleBtn = document.getElementById("details-toggle-btn");
+const matchDetails = document.getElementById("match-details");
 const recCredits = document.getElementById("rec-credits");
 const nextPickBtn = document.getElementById("next-pick-btn");
 const seenBtn = document.getElementById("seen-btn");
@@ -477,6 +479,7 @@ function renderCurrentResult(shouldScroll = false) {
   recRating.textContent = `Rating: ${movie.rating.toFixed(1)}/10`;
   recSynopsis.textContent = movie.synopsis;
   recReason.textContent = buildReason(current);
+  matchDetails.textContent = formatMatchDetails(current);
   recCredits.textContent = `Directed by ${movie.director} · Starring ${movie.cast.join(", ")}`;
 
   recGenres.innerHTML = "";
@@ -602,6 +605,21 @@ function showWatchlist() {
     row.append(info, actions);
     watchlistList.appendChild(row);
   });
+}
+
+function formatMatchDetails(result) {
+  if (!result.pairResults || result.pairResults.length === 0) {
+    return "No comparison details for a random pick.";
+  }
+  const best = [...result.pairResults].sort((a, b) => b.score - a.score)[0];
+  const bits = [`Closest to ${best.liked.title}`];
+  if (best.sharedGenres.length) bits.push(`genres: ${best.sharedGenres.join(", ")}`);
+  if (best.sharedThemes.length) bits.push(`vibes: ${best.sharedThemes.map(formatTheme).join(", ")}`);
+  if (best.sameDirector) bits.push(`same director`);
+  if (best.sharedCast.length) bits.push(`cast: ${best.sharedCast.join(", ")}`);
+  const gap = Math.abs(result.movie.year - best.liked.year);
+  bits.push(gap === 0 ? "same year" : `${gap} yr gap`);
+  return bits.join(" · ");
 }
 
 function updateSaveButton(movieId) {
@@ -817,6 +835,13 @@ resetFiltersBtn.addEventListener("click", () => {
   runtimeFilter.value = "";
   eraFilter.value = "";
   onFilterChange();
+});
+
+detailsToggleBtn.addEventListener("click", () => {
+  const isHidden = matchDetails.hidden;
+  matchDetails.hidden = !isHidden;
+  detailsToggleBtn.textContent = isHidden ? "Hide details" : "Show details";
+  detailsToggleBtn.setAttribute("aria-expanded", String(isHidden));
 });
 
 fillGenreOptions();
