@@ -552,8 +552,24 @@ function showWatchlist() {
     meta.className = "watchlist-meta";
     meta.textContent = `${movie.year} · ${formatRuntime(movie.runtime)} · ${movie.genres[0]}`;
 
+    const actions = document.createElement("div");
+    actions.className = "watchlist-actions";
+
+    const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.className = "text-btn";
+    removeBtn.textContent = "Remove";
+    removeBtn.addEventListener("click", () => {
+      state.watchlistIds = state.watchlistIds.filter((item) => item !== id);
+      const current = state.rankedResults[state.currentIndex];
+      if (current) updateSaveButton(current.movie.id);
+      saveState();
+      showWatchlist();
+    });
+
+    actions.appendChild(removeBtn);
     info.append(title, meta);
-    row.appendChild(info);
+    row.append(info, actions);
     watchlistList.appendChild(row);
   });
 }
