@@ -567,7 +567,21 @@ function showWatchlist() {
       showWatchlist();
     });
 
-    actions.appendChild(removeBtn);
+    const watchedBtn = document.createElement("button");
+    watchedBtn.type = "button";
+    watchedBtn.className = "btn btn-outline";
+    watchedBtn.textContent = "Watched";
+    watchedBtn.addEventListener("click", () => {
+      state.watchlistIds = state.watchlistIds.filter((item) => item !== id);
+      if (!state.seenIds.includes(id)) state.seenIds.push(id);
+      saveState();
+      showWatchlist();
+      if (!resultSection.hidden && state.likedIds.length > 0) {
+        generateRecommendations();
+      }
+    });
+
+    actions.append(watchedBtn, removeBtn);
     info.append(title, meta);
     row.append(info, actions);
     watchlistList.appendChild(row);
