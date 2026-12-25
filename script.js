@@ -1,4 +1,5 @@
 const STORAGE_KEY = "movie_finder_v1";
+const THEME_KEY = "movie_finder_theme_v1";
 
 const state = {
   likedIds: [],
@@ -852,10 +853,29 @@ function applyTheme(theme) {
   themeToggleBtn.setAttribute("aria-pressed", String(isDark));
 }
 
+function loadTheme() {
+  try {
+    return localStorage.getItem(THEME_KEY) || "light";
+  } catch {
+    return "light";
+  }
+}
+
+function saveTheme(theme) {
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    // skip if storage is blocked
+  }
+}
+
 themeToggleBtn.addEventListener("click", () => {
   const next = document.body.classList.contains("dark") ? "light" : "dark";
   applyTheme(next);
+  saveTheme(next);
 });
+
+applyTheme(loadTheme());
 
 fillGenreOptions();
 catalogCountEl.textContent = `${MOVIES.length} movies`;
