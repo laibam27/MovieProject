@@ -659,4 +659,14 @@ body {
   .actions .btn {
     width: 100%;
   }
+
+  .watchlist-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .watchlist-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
 }
