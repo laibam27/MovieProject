@@ -1,7 +1,6 @@
 # Movie Finder
 
-Put in a few movies you like and this gives you a similar one to watch next.
-
+gives movie recs
 Built with plain HTML, CSS, and JavaScript. Uses a local list of 134 movies in `movies.js` so you don't need an API key to run it.
 
 ## What it does
