@@ -523,6 +523,41 @@ function renderCurrentResult(shouldScroll = false) {
   }
 }
 
+function showWatchlist() {
+  watchlistList.innerHTML = "";
+  if (state.watchlistIds.length === 0) {
+    watchlistSection.hidden = true;
+    return;
+  }
+
+  watchlistSection.hidden = false;
+  const count = state.watchlistIds.length;
+  watchlistCount.textContent = `${count} saved`;
+
+  state.watchlistIds.forEach((id) => {
+    const movie = getMovieById(id);
+    if (!movie) return;
+
+    const row = document.createElement("div");
+    row.className = "watchlist-row";
+
+    const info = document.createElement("div");
+    info.className = "watchlist-info";
+
+    const title = document.createElement("span");
+    title.className = "watchlist-title";
+    title.textContent = movie.title;
+
+    const meta = document.createElement("span");
+    meta.className = "watchlist-meta";
+    meta.textContent = `${movie.year} · ${formatRuntime(movie.runtime)} · ${movie.genres[0]}`;
+
+    info.append(title, meta);
+    row.appendChild(info);
+    watchlistList.appendChild(row);
+  });
+}
+
 function updateSaveButton(movieId) {
   const saved = state.watchlistIds.includes(movieId);
   saveBtn.textContent = saved ? "Saved" : "Save for later";
@@ -638,6 +673,7 @@ saveBtn.addEventListener("click", () => {
     state.watchlistIds.unshift(id);
   }
   updateSaveButton(id);
+  showWatchlist();
   saveState();
 });
 
