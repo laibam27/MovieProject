@@ -448,6 +448,7 @@ function generateRecommendations() {
     recCredits.textContent = "";
     matchBadge.textContent = filtered ? "No match" : "All seen";
     nextPickBtn.disabled = true;
+    saveBtn.disabled = true;
     seenBtn.disabled = true;
     runnersUpWrap.hidden = true;
     updateSeenNotice();
@@ -455,7 +456,7 @@ function generateRecommendations() {
   }
 
   nextPickBtn.disabled = false;
-  seenBtn.disabled = false;
+  saveBtn.disabled = false;
   renderCurrentResult(true);
 }
 
@@ -514,11 +515,17 @@ function renderCurrentResult(shouldScroll = false) {
     runnersUpWrap.hidden = true;
   }
 
+  updateSaveButton(movie.id);
   updateSeenNotice();
 
   if (shouldScroll) {
     resultSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
+}
+
+function updateSaveButton(movieId) {
+  const saved = state.watchlistIds.includes(movieId);
+  saveBtn.textContent = saved ? "Saved" : "Save for later";
 }
 
 function updateSeenNotice() {
@@ -619,6 +626,19 @@ nextPickBtn.addEventListener("click", () => {
   if (state.rankedResults.length <= 1) return;
   state.currentIndex = (state.currentIndex + 1) % Math.min(state.rankedResults.length, 15);
   renderCurrentResult(false);
+});
+
+saveBtn.addEventListener("click", () => {
+  const current = state.rankedResults[state.currentIndex];
+  if (!current) return;
+  const id = current.movie.id;
+  if (state.watchlistIds.includes(id)) {
+    state.watchlistIds = state.watchlistIds.filter((item) => item !== id);
+  } else {
+    state.watchlistIds.unshift(id);
+  }
+  updateSaveButton(id);
+  saveState();
 });
 
 seenBtn.addEventListener("click", () => {
