@@ -671,10 +671,13 @@ movieForm.addEventListener("submit", (event) => {
     return;
   }
 
-  setFeedback(
-    `"${query}" isn't in the list yet. Try one from the dropdown.`,
-    "error"
-  );
+  const words = cleaned.split(" ").filter((w) => w.length >= 3);
+  const close = MOVIES
+    .filter((m) => words.some((w) => normalize(m.title).includes(w)))
+    .slice(0, 3)
+    .map((m) => m.title);
+  const hint = close.length > 0 ? ` Maybe try: ${close.join(", ")}.` : " Try picking one from the dropdown.";
+  setFeedback(`"${query}" isn't in the list yet.${hint}`, "error");
 });
 
 presetsEl.addEventListener("click", (event) => {
