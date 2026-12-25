@@ -23,6 +23,7 @@ const inputFeedback = document.getElementById("input-feedback");
 const likedList = document.getElementById("liked-list");
 const presetsEl = document.getElementById("presets");
 const recommendBtn = document.getElementById("recommend-btn");
+const surpriseBtn = document.getElementById("surprise-btn");
 const clearBtn = document.getElementById("clear-btn");
 const filterToggleBtn = document.getElementById("filter-toggle-btn");
 const filtersPanel = document.getElementById("filters-panel");
@@ -674,6 +675,29 @@ presetsEl.addEventListener("click", (event) => {
 
 recommendBtn.addEventListener("click", () => {
   generateRecommendations();
+});
+
+surpriseBtn.addEventListener("click", () => {
+  const excluded = new Set([...state.likedIds, ...state.seenIds]);
+  const pool = MOVIES.filter((movie) => !excluded.has(movie.id) && matchesFilters(movie));
+  if (pool.length === 0) {
+    setFeedback("No unwatched movies match those filters.", "error");
+    return;
+  }
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  state.rankedResults = [{
+    movie: pick,
+    finalScore: 0.5,
+    pairResults: []
+  }];
+  state.currentIndex = 0;
+  nextPickBtn.disabled = true;
+  saveBtn.disabled = false;
+  seenBtn.disabled = false;
+  renderCurrentResult(true);
+  matchBadge.textContent = "Random pick";
+  recReason.textContent = "Picked randomly from unwatched movies matching your filters.";
+  setFeedback("");
 });
 
 clearBtn.addEventListener("click", () => {
