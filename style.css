@@ -446,6 +446,21 @@ body {
   color: #2c2620;
 }
 
+.details-toggle {
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.match-details {
+  margin: 0 0 10px;
+  padding: 8px 11px;
+  font-size: 13px;
+  color: #5b5247;
+  background-color: #fbf8f2;
+  border: 1px solid #e4dac9;
+  border-radius: 2px;
+}
+
 .credits {
   margin: 0;
   font-size: 13px;
