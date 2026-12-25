@@ -200,7 +200,7 @@ body {
 
 .suggestion-item:hover,
 .suggestion-item.is-active {
-  background-color: #f4ece0;
+  background-color: var(--chip-bg);
 }
 
 .suggestion-meta {
@@ -403,8 +403,8 @@ body {
 }
 
 .btn-outline:hover:not(:disabled) {
-  background-color: #efe7da;
-  border-color: #9e917d;
+  background-color: var(--chip-bg);
+  border-color: var(--border-input);
 }
 
 .text-btn {
@@ -684,9 +684,36 @@ body {
   color: #847a6c;
 }
 
+body.dark .footer,
+body.dark .count-note,
+body.dark .credits,
+body.dark .meta-line,
+body.dark .rating-score,
+body.dark .suggestion-meta,
+body.dark .chip-year,
+body.dark .chip-remove,
+body.dark .runner-meta,
+body.dark .watchlist-meta {
+  color: var(--muted);
+}
+
+body.dark #movie-input:focus {
+  background-color: var(--card-bg);
+  border-color: var(--accent);
+}
+
+body.dark .tag {
+  color: var(--ink-body);
+}
+
 @media (max-width: 560px) {
   .masthead {
     padding: 22px 16px 18px;
+  }
+
+  .masthead-top {
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
   .page {
