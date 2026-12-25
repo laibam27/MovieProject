@@ -15,6 +15,7 @@ const state = {
   }
 };
 
+const themeToggleBtn = document.getElementById("theme-toggle-btn");
 const catalogCountEl = document.getElementById("catalog-count");
 const movieForm = document.getElementById("movie-form");
 const movieInput = document.getElementById("movie-input");
@@ -842,6 +843,18 @@ detailsToggleBtn.addEventListener("click", () => {
   matchDetails.hidden = !isHidden;
   detailsToggleBtn.textContent = isHidden ? "Hide details" : "Show details";
   detailsToggleBtn.setAttribute("aria-expanded", String(isHidden));
+});
+
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.body.classList.toggle("dark", isDark);
+  themeToggleBtn.textContent = isDark ? "Light mode" : "Dark mode";
+  themeToggleBtn.setAttribute("aria-pressed", String(isDark));
+}
+
+themeToggleBtn.addEventListener("click", () => {
+  const next = document.body.classList.contains("dark") ? "light" : "dark";
+  applyTheme(next);
 });
 
 fillGenreOptions();
