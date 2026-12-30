@@ -729,6 +729,15 @@ body {
   color: #847a6c;
 }
 
+.footer p {
+  margin: 4px 0;
+}
+
+.footer-note {
+  font-size: 11.5px;
+  opacity: 0.9;
+}
+
 body.dark .footer,
 body.dark .count-note,
 body.dark .credits,
