@@ -790,7 +790,12 @@ body.dark .tag {
 
   .ticket-head {
     flex-direction: column;
-    gap: 6px;
+    gap: 10px;
+  }
+
+  .poster-box {
+    width: 60px;
+    height: 88px;
   }
 
   .ticket-head h2 {
