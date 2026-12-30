@@ -435,6 +435,51 @@ body {
   gap: 16px;
 }
 
+.ticket-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.poster-box {
+  flex-shrink: 0;
+  width: 68px;
+  height: 100px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background-color: var(--subtle-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 6px;
+}
+
+.poster-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.poster-box.has-img {
+  padding: 0;
+}
+
+.poster-initials {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  font-size: 20px;
+  color: var(--accent);
+  line-height: 1.1;
+}
+
+.poster-year {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--muted-light);
+}
+
 .ticket-head h2 {
   margin: 0 0 3px;
   font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
