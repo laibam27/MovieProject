@@ -41,6 +41,7 @@ const clearWatchlistBtn = document.getElementById("clear-watchlist-btn");
 
 const resultSection = document.getElementById("result-section");
 const matchBadge = document.getElementById("match-badge");
+const recPoster = document.getElementById("rec-poster");
 const recTitle = document.getElementById("rec-title");
 const recMeta = document.getElementById("rec-meta");
 const recRating = document.getElementById("rec-rating");
@@ -476,6 +477,7 @@ function renderCurrentResult(shouldScroll = false) {
 
   resultSection.hidden = false;
   matchBadge.textContent = `${matchPercent}% match`;
+  showPosterPlaceholder(movie);
   recTitle.textContent = movie.title;
   recMeta.textContent = `${movie.year} · ${formatRuntime(movie.runtime)}`;
   recRating.textContent = `Rating: ${movie.rating.toFixed(1)}/10`;
@@ -622,6 +624,29 @@ function formatMatchDetails(result) {
   const gap = Math.abs(result.movie.year - best.liked.year);
   bits.push(gap === 0 ? "same year" : `${gap} yr gap`);
   return bits.join(" · ");
+}
+
+function getTitleInitials(title) {
+  return title
+    .replace(/[^a-zA-Z0-9\s]/g, "")
+    .split(/\s+/)
+    .filter(Boolean)
+    .filter((word, idx) => idx === 0 || !["the", "a", "an", "of", "and"].includes(word.toLowerCase()))
+    .slice(0, 2)
+    .map((word) => word[0].toUpperCase())
+    .join("");
+}
+
+function showPosterPlaceholder(movie) {
+  recPoster.classList.remove("has-img");
+  recPoster.innerHTML = "";
+  const initials = document.createElement("span");
+  initials.className = "poster-initials";
+  initials.textContent = getTitleInitials(movie.title);
+  const year = document.createElement("span");
+  year.className = "poster-year";
+  year.textContent = String(movie.year);
+  recPoster.append(initials, year);
 }
 
 function updateSaveButton(movieId) {
