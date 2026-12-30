@@ -477,7 +477,7 @@ function renderCurrentResult(shouldScroll = false) {
 
   resultSection.hidden = false;
   matchBadge.textContent = `${matchPercent}% match`;
-  showPosterPlaceholder(movie);
+  loadOptionalPoster(movie);
   recTitle.textContent = movie.title;
   recMeta.textContent = `${movie.year} · ${formatRuntime(movie.runtime)}`;
   recRating.textContent = `Rating: ${movie.rating.toFixed(1)}/10`;
@@ -635,6 +635,28 @@ function getTitleInitials(title) {
     .slice(0, 2)
     .map((word) => word[0].toUpperCase())
     .join("");
+}
+
+let activePosterRequestId = 0;
+
+async function loadOptionalPoster(movie) {
+  showPosterPlaceholder(movie);
+  const helper = window.MovieFinderTmdb;
+  if (!helper || !helper.hasKey()) return;
+
+  const requestId = ++activePosterRequestId;
+  const posterUrl = await helper.fetchPosterUrl(movie.title, movie.year);
+  if (!posterUrl || requestId !== activePosterRequestId) return;
+
+  const img = document.createElement("img");
+  img.src = posterUrl;
+  img.alt = `${movie.title} poster`;
+  img.addEventListener("load", () => {
+    if (requestId !== activePosterRequestId) return;
+    recPoster.innerHTML = "";
+    recPoster.classList.add("has-img");
+    recPoster.appendChild(img);
+  });
 }
 
 function showPosterPlaceholder(movie) {
